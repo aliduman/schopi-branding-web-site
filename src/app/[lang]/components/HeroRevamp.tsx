@@ -3,8 +3,44 @@ import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useParams } from "next/navigation";
+import { Component, useEffect, useState, type ReactNode } from "react";
 
 const HeroBackground3D = dynamic(() => import("./HeroBackground3D"), { ssr: false });
+
+class Hero3DErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function OptionalHeroBackground() {
+  const [supported, setSupported] = useState(false);
+
+  useEffect(() => {
+    try {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2");
+      if (!context) return;
+      context.getExtension("WEBGL_lose_context")?.loseContext();
+      setSupported(true);
+    } catch {
+      // The rest of the hero does not require WebGL.
+    }
+  }, []);
+
+  if (!supported) return null;
+  return (
+    <Hero3DErrorBoundary>
+      <HeroBackground3D />
+    </Hero3DErrorBoundary>
+  );
+}
 
 
 /* ─── Floating badge ─── */
@@ -178,7 +214,7 @@ export default function HeroRevamp({ dict, socialProofAvatars = [] }: HeroRevamp
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-[#f8fafc] dark:bg-[#080808]">
       {/* 3D animated background */}
-      <HeroBackground3D />
+      <OptionalHeroBackground />
 
       {/* Subtle grid overlay on top of 3D */}
       <div className="absolute inset-0 grid-pattern opacity-[0.07] dark:opacity-20 pointer-events-none" style={{ zIndex: 1 }} />
