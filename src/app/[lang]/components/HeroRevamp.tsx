@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import IPhoneMockup from "./IPhoneMockup";
+import { useParams } from "next/navigation";
 
 const HeroBackground3D = dynamic(() => import("./HeroBackground3D"), { ssr: false });
 
@@ -52,6 +52,18 @@ function Blob({ className, style }: { className?: string; style?: React.CSSPrope
 
 /* ─── Phone cluster ─── */
 function PhoneCluster({ dict }: { dict: any }) {
+  const isTurkish = useParams<{ lang: string }>()?.lang === "tr";
+  const deviceAlt = isTurkish
+    ? {
+        lists: "Schopi’nin iPhone’da tüm listeleri gösteren ekranı",
+        market: "Schopi’nin iPhone’da market alışveriş listesini gösteren ekranı",
+        splash: "Schopi’nin iPhone’daki açılış ekranı",
+      }
+    : {
+        lists: "Schopi on iPhone showing all lists",
+        market: "Schopi on iPhone showing the grocery list",
+        splash: "Schopi’s splash screen on iPhone",
+      };
   return (
     <div className="relative flex items-end justify-center gap-3 lg:gap-5 flex-shrink-0 pb-10">
       {/* Orange glow behind center */}
@@ -67,12 +79,14 @@ function PhoneCluster({ dict }: { dict: any }) {
         animate={{ y: [40, 30, 40] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
       >
-        <div style={{ boxShadow: "0 0 50px rgba(248,75,24,0.15)" }} className="rounded-[45px]">
-          <IPhoneMockup width={202} shadow={false}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/screenshots/anlik-paylasim.png" alt="Schopi anlık paylaşım" className="w-full h-full object-cover object-top" />
-          </IPhoneMockup>
-        </div>
+        <Image
+          src="/img/hero-devices/lists.webp"
+          alt={deviceAlt.lists}
+          width={800}
+          height={1654}
+          unoptimized
+          className="block h-auto w-[202px] drop-shadow-[0_12px_24px_rgba(248,75,24,0.15)]"
+        />
         <div className="mt-3 flex items-center gap-2 bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-2xl px-3 py-2 whitespace-nowrap shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
           <div className="w-6 h-6 rounded-lg bg-green-400/15 flex items-center justify-center flex-shrink-0">
             <svg className="w-3.5 h-3.5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -86,24 +100,21 @@ function PhoneCluster({ dict }: { dict: any }) {
         </div>
       </motion.div>
 
-      {/* ── Center phone — video ── */}
+      {/* ── Center phone — shopping list ── */}
       <motion.div
         className="z-20 flex flex-col items-center gap-4"
         animate={{ y: [0, -14, 0] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       >
-        <div style={{ boxShadow: "0 0 80px rgba(248,75,24,0.35)" }} className="rounded-[50px]">
-          <IPhoneMockup width={286} shadow={true}>
-            <video
-              className="w-full h-full object-cover"
-              src="/schopi-demo.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          </IPhoneMockup>
-        </div>
+        <Image
+          src="/img/hero-devices/market.webp"
+          alt={deviceAlt.market}
+          width={800}
+          height={1654}
+          unoptimized
+          priority
+          className="block h-auto w-[min(286px,72vw)] drop-shadow-[0_14px_32px_rgba(248,75,24,0.28)]"
+        />
 
         {/* Badge — centered, overlapping bottom of phone */}
         <div
@@ -128,12 +139,14 @@ function PhoneCluster({ dict }: { dict: any }) {
         animate={{ y: [40, 32, 40] }}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.9 }}
       >
-        <div style={{ boxShadow: "0 0 50px rgba(248,75,24,0.15)" }} className="rounded-[45px]">
-          <IPhoneMockup width={202} shadow={false}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/img/screenshots/hatirlatici.png" alt="Schopi liste hatırlatıcı" className="w-full h-full object-cover object-top" />
-          </IPhoneMockup>
-        </div>
+        <Image
+          src="/img/hero-devices/splash.webp"
+          alt={deviceAlt.splash}
+          width={800}
+          height={1654}
+          unoptimized
+          className="block h-auto w-[202px] drop-shadow-[0_12px_24px_rgba(248,75,24,0.15)]"
+        />
         <div className="mt-3 flex items-center gap-2 bg-white/90 dark:bg-black/80 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-2xl px-3 py-2 whitespace-nowrap shadow-[0_8px_24px_rgba(15,23,42,0.14)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.4)]">
           <div className="w-6 h-6 rounded-lg bg-[#F84B18]/15 flex items-center justify-center flex-shrink-0">
             <svg className="w-3.5 h-3.5 text-[#F84B18]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
